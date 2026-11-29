@@ -1,0 +1,1126 @@
+// Mixins: illustration
+
+=illustration-padded
+    display: block
+    margin-bottom: calc(var(--illustration-size) * #{-$illustration-padding} / #{$illustration-size})
+    margin-left: calc(var(--illustration-size) * #{-$illustration-padding} / #{$illustration-size})
+    margin-top: calc(var(--illustration-size) * #{-$illustration-padding} / #{$illustration-size})
+    max-width: none
+    width: calc(var(--illustration-size) * #{$illustration-size + $illustration-padding * 2} / #{$illustration-size})
+
+=small-card-illustration
+    --illustration-size: #{columns(6)}
+    margin-bottom: $spacing-3
+    overflow: visible
+    picture
+        display: block
+    img
+        aspect-ratio: 1
+        +illustration-padded
+    @include media-breakpoint-up(md)
+        --illustration-size: #{columns(2)}
+
+// Mixins: cards
+
+=pages-one-row($count, $columns, $columns-md)
+    .pages--grid:not(:has(.page-description)):has(> li:nth-child(#{$count}):last-child)
+        @include media-breakpoint-down(desktop)
+            display: grid
+            gap: $spacing-5 var(--grid-gutter)
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+            > li + li
+                margin-top: 0
+        @include media-breakpoint-between(md, desktop)
+            grid-template-columns: repeat($columns-md, minmax(0, 1fr))
+        @include in-page-without-sidebar
+            grid-template-columns: repeat($columns, minmax(0, 1fr))
+            .media:has(picture.is-svg)
+                --illustration-size: #{columns(2)}
+            .page-title,
+            .page-subtitle
+                hyphens: auto
+                word-break: normal
+            .page-title
+                font-size: var(--h5-size)
+                line-height: var(--h5-line-height)
+
+=card-titles($title, $subtitle)
+    .#{$title}
+        @include h4
+    .#{$subtitle}
+        @include h3
+        @include icon(arrow-right-line, after, true)
+        color: var(--color-text)
+        &::after
+            left: 0
+            position: relative
+            transition: left $arrow-duration $arrow-ease-transition
+    .#{$title} a:any-link::after
+        display: inline
+        left: 0
+        position: relative
+        transition: left $arrow-duration $arrow-ease-transition
+    &:has(.#{$title} a:hover, .#{$title} a:focus-visible)
+        .#{$title} a:any-link::after,
+        .#{$subtitle}::after
+            left: pxToRem(10)
+    hgroup:has(.#{$subtitle}) .#{$title} a::after
+        content: none
+    .#{$title}:not(hgroup .#{$title})
+        @include h3
+        a
+            @include icon(arrow-right-line, after, true)
+
+// Mixins: categories
+
+=category-tag
+    @include meta
+    border: $border-width solid $control-border-color
+    color: var(--color-text)
+    display: inline-block
+    padding: calc(#{space(1)} - #{$border-width}) calc(#{space(1.5)} - #{$border-width})
+    text-decoration: none
+    transition: border-color $menu-link-duration
+    @include media-breakpoint-up(desktop)
+        padding: calc(#{space(1)} - #{$border-width}) calc(#{space(2)} - #{$border-width})
+    &:hover,
+    &:focus-visible
+        border-color: var(--color-text)
+
+// Mixins: meta
+
+=meta-table-rows
+    &, .taxonomies > ul
+        > li
+            align-items: baseline
+    .taxonomy-children > li > a:any-link
+        margin-bottom: calc(#{space(1)} * -1)
+        margin-top: calc(#{space(1)} * -1)
+
+// Mixins: table
+
+=table-grid-columns($count)
+    &:has(thead tr > :nth-child(#{$count}):last-child)
+        table-layout: fixed
+        th,
+        td
+            padding-right: var(--grid-gutter)
+            width: calc(#{columns(12 / $count)} + var(--grid-gutter))
+            &:last-child
+                padding-right: 0
+                width: columns(12 / $count)
+        th
+            white-space: normal
+
+// Mixins: captions
+
+=caption-text
+    @include small
+    color: var(--color-text-alt)
+
+// Mixins: transcription
+
+=transcription-on-caption($caption)
+    @include media-breakpoint-up(md)
+        #{$caption}
+            max-width: columns(8)
+        .transcription summary
+            @include small
+            margin-left: auto
+            margin-top: calc(-1lh - #{$spacing-2})
+            width: fit-content
+
+// Paragraph spacing
+
+.rich-text
+    > * + :is(h1, h2, h3, h4, h5, h6)
+        margin-top: $rich-text-vertical-space-before-heading
+
+// Borders: controls
+
+form input:is([type="email"], [type="password"], [type="search"], [type="tel"], [type="text"]),
+.chip,
+.slider-autoplayer button
+    border-color: $control-border-color
+
+.pf-modal .pf-input-wrapper
+    border-bottom-color: $control-border-color
+
+// Header: logo
+
+header#document-header,
+footer#document-footer
+    .logo .logo-text
+        @include h3
+
+// Header: dropdown shadow instead of overlay
+
+header#document-header
+    transition: transform $header-sticky-transition
+    .dropdown-menu
+        transition: none
+    @include media-breakpoint-up(desktop)
+        .dropdown-menu
+            box-shadow: 0 0 0 100vmax $body-overlay-color
+            clip-path: inset(0 -100vmax -100vmax)
+
+@include media-breakpoint-up(desktop)
+    html.has-menu-opened:not(.has-modal-opened, .has-offcanvas-opened) body::after
+        opacity: 0
+
+// Header: dropdown links
+
+header#document-header .dropdown-menu
+    .dropdown-menu-title
+        @include h3
+        @include icon(arrow-right-line, after, true)
+        &,
+        &:hover
+            text-decoration-color: transparent
+        &::after
+            left: 0
+            position: relative
+            transition: left $arrow-duration $arrow-ease-transition
+        &:hover::after,
+        &:focus-visible::after
+            left: pxToRem(10)
+    .nav-level-2 a:hover
+        text-decoration-color: $control-border-color
+
+// Search modal
+
+.pf-modal
+    .pf-modal-header .pf-modal-close
+        align-items: center
+        align-self: flex-start
+        border: var(--border-width) solid transparent
+        display: flex
+        height: calc(1em + #{space(4)} + 2 * var(--border-width))
+        justify-content: center
+        margin: calc(-1 * (#{space(2)} + var(--border-width)))
+        padding: 0
+        width: calc(1em + #{space(4)} + 2 * var(--border-width))
+        &::before
+            line-height: 1
+        transition: border-color $color-duration ease
+        &:hover,
+        &:focus-visible
+            border-color: $control-border-color
+    .pf-input-wrapper
+        transition: border-color $color-duration ease
+        &:hover,
+        &:focus-within
+            border-bottom-color: var(--color-text)
+    .pf-filter-pane .pf-filter-group
+        margin: 0
+    .pf-filter-pane .pf-filter-group .pf-filter-checkbox
+        align-items: center
+        input.pf-checkbox-input
+            margin: 0 $spacing-1 0 0
+    .pf-checkbox-input
+        appearance: none
+        background-color: transparent
+        border: var(--border-width) solid $control-border-color
+        border-radius: 0
+        cursor: pointer
+        flex-shrink: 0
+        height: 1em
+        transition: border-color $color-duration ease
+        width: 1em
+        &:hover
+            border-color: var(--color-text)
+        &:checked
+            background-color: var(--color-text)
+            border-color: var(--color-text)
+            box-shadow: inset 0 0 0 space(0.75) var(--color-background)
+
+// Header: menu
+
+.menu .dropdown-menu
+    .nav-level-2 > li.has-children > :is(a, span)
+        @include meta
+    .nav-level-3 a
+        @include signature
+
+.menu .dropdown-menu .nav-level-2:has(> .has-children)
+    @include grid(2, desktop)
+    @include media-breakpoint-up(desktop)
+        grid-template-columns: columns(4) 1fr
+        > li + li
+            margin-top: 0
+
+.menu .has-children:not(.upper-menu-i18n, .primary-i18n) .dropdown-menu.is-titled
+    @include media-breakpoint-up(desktop)
+        .dropdown-menu-heading
+            width: columns(4)
+        .nav-level-2
+            width: columns(8)
+
+// Header: mobile menu
+
+.menu
+    @include media-breakpoint-down(desktop)
+        margin-left: var(--grid-gutter-negative)
+        margin-right: var(--grid-gutter-negative)
+        .nav-level-1
+            > li
+                padding-left: var(--grid-gutter)
+                padding-right: var(--grid-gutter)
+            > li:first-child
+                border-top: var(--border-width) solid var(--color-border)
+
+.search-button--primary .pf-trigger-btn
+    @include media-breakpoint-down(desktop)
+        justify-content: space-between
+        .pf-trigger-text
+            clip: auto !important
+            clip-path: none !important
+            height: auto !important
+            overflow: visible !important
+            position: static !important
+            white-space: normal !important
+            width: auto !important
+
+// Footer: top line
+
+footer#document-footer
+    padding-top: 0
+    &::before
+        border-top: var(--border-width) solid var(--color-border)
+        content: ""
+        display: block
+        margin: 0 auto $spacing-5
+        max-width: calc(100% - var(--grid-gutter) * 2)
+        width: calc(var(--grid-width) - var(--grid-gutter) * 2)
+
+// Hero
+
+.hero
+    padding-bottom: 0
+    + .breadcrumb-container
+        margin-top: var(--block-space-y)
+    .content
+        h1:has(> span)
+            @include h3
+            > span
+                @include h1
+                color: inherit
+                margin-top: $spacing-1
+
+// Breadcrumb: bottom line
+
+.breadcrumb-container::after
+    border-bottom: var(--border-width) solid var(--color-border)
+    content: ""
+    display: block
+
+// Hero: person image overflow
+
+\:is(.persons__page, .administrators__term, .authors__term, .researchers__term, .teachers__term) .hero--with-image:has(> .container:where(:only-child))
+    @include media-breakpoint-down(desktop)
+        margin-bottom: calc(#{columns(2)} + var(--block-space-y))
+    @include media-breakpoint-down(md)
+        margin-bottom: calc(#{columns(3)} + var(--block-space-y))
+
+// Hero: square image (must stay before the themes and projects rule)
+
+body:not(.persons__page) .hero--image-square
+    @include media-breakpoint-between(md, desktop)
+        .content
+            figure
+                width: calc(#{columns(8)} + var(--grid-gutter))
+    @include media-breakpoint-up(desktop)
+        .content
+            figure
+                width: calc(#{columns(4)} + var(--grid-gutter))
+
+// Hero: themes and projects square image
+
+body:is(.pages__section, .projects__page, [class*="_categories__term"]) .hero--image-square
+    @include media-breakpoint-down(desktop)
+        margin-bottom: 0
+        .content
+            display: flex
+            flex-direction: column
+            figure
+                --illustration-size: #{columns(6)}
+                margin-bottom: 0
+                order: -1
+            .hero-text
+                margin-bottom: 0
+                margin-top: $spacing-4
+    @include media-breakpoint-up(md)
+        .content
+            figure
+                --illustration-size: calc(#{columns(3)} + var(--grid-gutter))
+                margin-top: $spacing-5
+    .content
+        figure
+            width: var(--illustration-size)
+            picture
+                display: block
+            picture.is-svg img
+                +illustration-padded
+    @include media-breakpoint-up(desktop)
+        .content
+            .hero-text
+                width: columns(8)
+
+// Hero: publication details
+
+.publications__page .hero hgroup
+    @include lead-hero
+    h1
+        margin-bottom: $spacing-3
+
+// Persons: name arrow
+
+article.person :is(.person-name, .name):has(a)
+    @include icon(arrow-right-line, after, true)
+    &::after
+        left: 0
+        position: relative
+        transition: left $arrow-duration $arrow-ease-transition
+
+article.person:has(a:hover, a:focus-visible) :is(.person-name, .name)::after
+    left: pxToRem(10)
+
+// Blocks: persons avatar
+
+.persons--grid
+    @include in-page-with-sidebar
+        .person
+            gap: var(--grid-gutter)
+            .avatar
+                min-width: 0
+                width: columns(1)
+            .description
+                margin-top: 0
+            .person-name
+                margin-top: calc((#{columns(1)} - 1lh) / 2)
+
+// Blocks: persons and organizations titles
+
+.block-persons .persons .person .person-name,
+.block-organizations .organizations .organization .organization-title,
+.block-organizations .organizations--grid.with-summaries .organization .organization-content .organization-title,
+.publications__page .document-content > .container .document-sidebar [itemprop="author"] .person .name
+    @include h6
+    @include media-breakpoint-down(desktop)
+        @include h5
+        font-weight: $heading-font-weight
+        text-transform: none
+
+// Publication: authors
+
+.publications__page .document-content > .container .document-sidebar [itemprop="author"] .person
+    .name a,
+    .name a:hover
+        text-decoration: none
+    @include media-breakpoint-up(desktop)
+        column-gap: var(--grid-gutter)
+        .avatar
+            min-width: 0
+
+// Table of contents: smooth scroll
+
+@media (prefers-reduced-motion: no-preference)
+    html:has(.toc)
+        scroll-behavior: smooth
+
+// Table of contents: item line
+
+.toc-container .toc-content
+    @include in-page-with-sidebar
+        margin-left: var(--grid-gutter-negative)
+        padding-left: var(--grid-gutter)
+
+.toc ol li
+    margin-top: 0
+    padding-top: 1rem
+    a,
+    a:hover
+        text-decoration: none
+    a
+        position: relative
+        &::after
+            background-color: transparent
+            bottom: 0
+            content: ""
+            left: calc(var(--grid-gutter) / -2)
+            position: absolute
+            top: 0
+            transition: background-color $color-duration ease
+            width: var(--border-width)
+        &.active::after
+            background-color: var(--color-text)
+    &:hover:not(:has(li:hover)) > a::after,
+    > a:focus-visible::after
+        background-color: $control-border-color
+
+.toc:has(li:hover, a:focus-visible) a.active::after
+    background-color: transparent
+
+// Buttons
+
+\:root
+    @include media-breakpoint-up(desktop)
+        --btn-line-height: #{$btn-line-height-desktop}
+
+.hero .content .hero-actions a
+    @include media-breakpoint-down(desktop)
+        min-width: 0
+
+// Blocks
+
+.document-content > .blocks .block:first-child
+    margin-top: var(--block-space-y)
+
+// Blocks: title
+
+.block.block-title
+    margin-bottom: var(--block-space-y)
+
+// Blocks: testimonials
+
+.block-testimonials
+    blockquote
+        font-size: $quote-size-short
+        line-height: $quote-line-height-short
+        @include media-breakpoint-up(desktop)
+            font-size: $quote-size-desktop-short
+        &.is-long
+            font-size: $quote-size
+            line-height: $quote-line-height
+            @include media-breakpoint-up(desktop)
+                font-size: $quote-size-desktop-long
+    &--carousel
+        blockquote p,
+        blockquote.is-long p
+            font-size: inherit
+            line-height: inherit
+    @include media-breakpoint-down(desktop)
+        .avatar
+            margin-right: var(--grid-gutter)
+            min-width: 0
+            width: columns(2)
+    @include media-breakpoint-down(md)
+        .avatar
+            width: columns(3)
+
+// Slider
+
+.slider
+    --slider-button-size: calc(var(--btn-line-height) + 2 * #{nth($btn-padding, 1)} + 2 * var(--border-width))
+    @include media-breakpoint-up(desktop)
+        --slider-button-size: calc(var(--btn-line-height) + 2 * #{nth($btn-padding-desktop, 1)} + 2 * var(--border-width))
+
+.slider-autoplayer button
+    border-radius: 0
+    height: var(--slider-button-size)
+    width: var(--slider-button-size)
+    &:hover
+        border-color: var(--color-text)
+
+.slider-arrows
+    margin-bottom: 0
+    button
+        border: var(--border-width) solid transparent
+        font-size: var(--btn-font-size)
+        height: var(--slider-button-size)
+        padding: 0
+        width: var(--slider-button-size)
+        &::before
+            display: block
+            height: 1em
+            line-height: 1
+            margin-inline: auto
+            width: 1em
+        &:hover
+            border-color: $control-border-color
+
+.slider-arrows .slider-arrow-previous
+    margin-left: 0
+
+.slider-progression
+    font-variant-numeric: tabular-nums
+    margin-inline: calc((var(--slider-button-size) - var(--btn-font-size)) / 2 - var(--border-width))
+
+.slider-controls,
+.slider-pagination
+    column-gap: var(--grid-gutter)
+
+.slider-pagination li
+    &::before,
+    &::after
+        height: var(--border-width)
+    &::after
+        margin-top: 0
+
+// Blocks: features
+
+.block-features .features .feature
+    .name
+        @include h4
+    figure.media:has(picture.is-svg)
+        +small-card-illustration
+
+// Blocks: key figures
+
+.block-key_figures li .key-figure-text
+    @include meta
+    color: var(--color-text-alt)
+    > span
+        @include signature
+        align-items: baseline
+        color: var(--color-text)
+        column-gap: space(2)
+        display: flex
+        flex-wrap: wrap
+    strong
+        @include h1
+        margin-inline-end: 0
+    @include media-breakpoint-down(md)
+        @include small
+        > span
+            @include body-text
+
+// Blocks: links cards
+
+.block-links--cards li
+    &::after
+        border: var(--border-width) solid var(--color-border)
+        content: ""
+        inset: 0
+        pointer-events: none
+        position: absolute
+        transition: border-color $color-duration ease
+    .link-content
+        padding: space(6)
+        a
+            @include h4
+            display: block
+            &::after
+                bottom: auto
+                display: inline
+                position: static
+                right: auto
+        p
+            @include body-text
+            margin-top: $spacing-2
+    &:has(a:hover, a:focus-visible)::after
+        border-color: var(--color-text)
+
+// Blocks: organizations
+
+.organizations--grid
+    @include media-breakpoint-up(md)
+        grid-column-gap: var(--grid-gutter) !important
+
+.organization .media
+    border: var(--border-width) solid var(--color-border)
+    transition: border-color $color-duration ease
+    &--logo img
+        mix-blend-mode: multiply
+
+.organizations__page .document-content .organization-presentation-container + .organization-logo
+    picture
+        background: transparent
+        border: var(--border-width) solid var(--color-border)
+        @include media-breakpoint-down(md)
+            width: columns(6)
+    img
+        mix-blend-mode: multiply
+
+.organization:has(.organization-title a:hover, .organization-title a:focus-visible) .media
+    border-color: var(--color-text)
+
+// Blocks: contact schedule
+
+.block-contact .schedule-table li:first-child
+    padding-top: 0
+
+// Contacts: labels
+
+.block-contact .contacts :is(h2, h3, h4, h5, h6),
+.contacts-details .meta
+    color: var(--color-text-alt)
+
+// Files: icon spacing
+
+.file.with-download::before,
+.file:not(.with-download)::before
+    margin-right: space(4)
+
+// Blocks: definitions
+
+.block-definitions details
+    &:hover summary::after
+        transform: none
+    &[open]:has(> summary:hover)::after
+        border-bottom-color: $block-definition-border-color-hovered
+
+// Captions
+
+.block-image figcaption,
+.block-gallery figcaption,
+.block-chapter figcaption,
+.block-chapter .notes,
+.block-sound figcaption,
+.block-video .block-content > p,
+table caption
+    +caption-text
+
+// Captions: credit spacing
+
+.block-image figcaption .credit
+    @include media-breakpoint-down(desktop)
+        margin-top: $rich-text-vertical-space-before
+
+.hero .content figure figcaption .credit,
+.block-gallery figure .credit *,
+.block-image figcaption .credit p
+    +caption-text
+
+// Blocks: image
+
+.block-image figcaption > div:not(.credit)
+    > * + *
+        margin-top: $rich-text-vertical-space-before
+    @include in-page-without-sidebar
+        flex: 0 1 auto
+        width: columns(8)
+
+// Blocks: call to action
+
+.block-call_to_action
+    .top .block-title
+        margin-bottom: 0
+        + .description
+            margin-top: $spacing-3
+    .call_to_action .description p
+        @include lead
+    @include in-page-without-sidebar
+        &--no_background .block-content
+            padding-bottom: 0
+            padding-top: 0
+        .call_to_action--without-image:not(.call_to_action--without-text) > div .actions
+            grid-row: 2
+            margin-top: $spacing-3
+
+// Blocks: chapter
+
+.block-chapter
+    @include in-page-without-sidebar
+        .chapter .text
+            width: columns(8)
+
+// Transcription: toggle
+
+.transcription summary
+    user-select: none
+
+.transcription details summary::after
+    line-height: inherit
+
+// Blocks: sound
+
+.block-sound
+    +transcription-on-caption("figcaption")
+
+.block-sound audio
+    border: $border-width solid var(--color-border)
+    &::-webkit-media-controls-enclosure
+        background-color: transparent
+        border-radius: 0
+    &::-webkit-media-controls-panel
+        background-color: transparent
+    &::-webkit-media-controls-play-button,
+    &::-webkit-media-controls-mute-button
+        border-radius: 0
+
+// Blocks: timeline
+
+$timeline-line-gap: calc(#{$block-timeline-bullet-width} / 2 + #{space(2)})
+
+.block-timeline--vertical .timeline-event
+    &::before
+        border-radius: 0
+    &::after
+        background: var(--color-border)
+        margin-bottom: space(2)
+        margin-top: calc(#{$block-timeline-bullet-width} + #{space(2)})
+    @include media-breakpoint-down(desktop)
+        &::before
+            left: calc(#{$block-timeline-bullet-width} / -2)
+        &::after
+            left: calc(var(--border-width) / -2)
+            margin-left: 0
+    @include in-page-without-sidebar
+        &::before,
+        &::after
+            left: columns(4)
+        &::after
+            margin-left: calc((var(--grid-gutter) - var(--border-width)) / 2)
+        .title
+            width: columns(4)
+        [itemprop="text"]:first-child
+            margin-left: columns(4)
+
+.block-timeline--horizontal
+    padding-bottom: 0
+    padding-top: 0
+
+.block-timeline--horizontal .timeline-event
+    .title
+        @include h4
+    .line
+        background: linear-gradient(to right, transparent $timeline-line-gap, var(--color-border) 0, var(--color-border) calc(100% - #{$timeline-line-gap}), transparent 0)
+        &::before
+            border-radius: 0
+            margin-left: calc(#{$block-timeline-bullet-width} / -2)
+            top: calc((var(--border-width) - #{$block-timeline-bullet-width}) / 2)
+    @include media-breakpoint-up(desktop)
+        width: columns(4)
+
+// Blocks: table
+
+table thead
+    font-weight: $font-weight-medium
+
+.block-datatable table
+    @include media-breakpoint-up(md)
+        +table-grid-columns(2)
+        +table-grid-columns(3)
+        +table-grid-columns(4)
+        +table-grid-columns(6)
+
+// Blocks: video
+
+.lazy-video-player
+    img
+        filter: $video-cover-filter
+    &::after
+        backdrop-filter: blur($video-overlay-blur)
+        background-color: $video-overlay-background
+    button
+        border-color: $control-border-color
+        border-radius: 0
+        color: var(--color-text)
+        &:hover
+            background-color: transparent
+            border-color: var(--color-text)
+
+.block-video--player
+    @include in-page-without-sidebar
+        .block-content
+            padding-bottom: 0
+            padding-top: 0
+        .lazy-video-player::after
+            backdrop-filter: blur($video-overlay-blur)
+
+// Blocks: video transcription
+
+.block-video
+    +transcription-on-caption(".block-content > p")
+    @include in-page-without-sidebar
+        .block-content > p
+            max-width: none
+        .transcription summary
+            margin-top: 0
+
+// Cards: illustrations
+
+.page .media picture.is-svg img
+    object-position: left center
+
+.pages--grid .page .media:has(picture.is-svg)
+    +small-card-illustration
+
+// Cards: categories
+
+$category-types: events, exhibitions, jobs, posts, projects, publications // Custom
+
+.categories .category-item
+    .media:has(picture.is-svg)
+        +small-card-illustration
+        order: -1
+    @each $type in $category-types
+        +card-titles(#{$type}_category-title, #{$type}_category-subtitle)
+
+// Cards: 4 or 5 without description, one row on desktop
+
++pages-one-row(4, 4, 2)
++pages-one-row(5, 6, 3)
+
+// Cards: titles
+
+.pages--grid .page
+    +card-titles(page-title, page-subtitle)
+
+.projects--grid .project
+    +card-titles(project-title, project-subtitle)
+
+.projects--large .project
+    +card-titles(project-title, project-subtitle)
+    @include in-page-with-or-without-sidebar
+        +card-titles(project-title, project-subtitle)
+
+.block-pages--large .pages article.page
+    +card-titles(page-title, page-subtitle)
+    @include in-page-with-or-without-sidebar
+        +card-titles(page-title, page-subtitle)
+
+.projects--list article.project
+    +card-titles(project-title, project-subtitle)
+    .project-content
+        @include in-page-with-or-without-sidebar
+            +card-titles(project-title, project-subtitle)
+    .project-meta
+        margin-top: $spacing-2
+
+.block-pages--list .pages article.page
+    +card-titles(page-title, page-subtitle)
+    @include in-page-with-or-without-sidebar
+        +card-titles(page-title, page-subtitle)
+
+// Cards: list spacing
+
+$card-lists: ".categories--list, .events--list, .exhibitions--list, .jobs--list, .journals--list, .laboratories--list, .locations--list, .organizations--list, .pages--list:not(.title-only), .persons--list, .posts--list, .programs--list, .projects--list, .schools--list, .testimonials--list, .block-features--list .features"
+
+=card-list-spacing
+    > li:nth-child(n)
+        margin-bottom: 0
+        margin-top: 0
+        padding-bottom: calc(var(--grid-gutter) / 2)
+        padding-top: calc(var(--grid-gutter) / 2)
+        @include media-breakpoint-down(md)
+            padding-bottom: var(--grid-gutter)
+            padding-top: var(--grid-gutter)
+
+#{$card-lists}
+    +card-list-spacing
+    @include in-page-with-or-without-sidebar
+        +card-list-spacing
+
+// Lists: section pages spacing
+
+body[class*="__section"]:not(.pages__section) .document-content > .container
+    .publications .publication,
+    \:is(#{$card-lists}) > li:nth-child(n)
+        padding-bottom: calc(var(--block-space-y) / 2)
+        padding-top: calc(var(--block-space-y) / 2)
+
+// Breadcrumb: spacing below
+
+.breadcrumb-container
+    margin-bottom: var(--block-space-y)
+
+.breadcrumb-container ~ .document-content
+    > .blocks > .block:first-child
+        margin-top: var(--grid-gutter)
+    > :is(.container:first-child, .agenda-filters + .container) > :first-child
+        margin-top: 0
+        &:is(#{$card-lists}) > li:first-child
+            padding-top: 0
+    > .agenda-filters:not(:has(.container > *))
+        display: none
+
+.organizations__page .document-content .organization-presentation-container:not(:has(*)) + .organization-logo
+    margin-top: 0
+
+// Section taxonomies
+
+.breadcrumb-container:has(~ .document-content > .section-taxonomies-container:first-child)
+    margin-bottom: 0
+
+.breadcrumb-container ~ .document-content > .section-taxonomies-container:first-child
+    margin-bottom: var(--block-space-y)
+    margin-top: 0
+    &::after
+        border-bottom: var(--border-width) solid var(--color-border)
+        content: ""
+        display: block
+        transition: border-color $color-duration ease
+    &:has(.dropdown > button:hover, .dropdown > button:focus-visible)::after
+        border-bottom-color: var(--color-text)
+    .taxonomies-list--dropdown
+        align-items: center
+        margin-bottom: 0
+        margin-top: 0
+        min-height: $spacing-5
+        @include media-breakpoint-down(md)
+            justify-content: center
+            .dropdown
+                margin-top: 0
+        .dropdown > button
+            line-height: var(--meta-line-height)
+            margin-bottom: -$spacing-2
+    + .container > :first-child
+        margin-top: 0
+
+.section-taxonomies-container .dropdown
+    --dropdown-background: var(--color-background)
+    @include media-breakpoint-down(md)
+        position: static
+        .taxonomy-categories
+            left: 0
+            right: 0
+            top: 100%
+    > button[aria-expanded="true"]
+        background: transparent
+    .taxonomy-categories
+        > ul
+            @include grid(2, false, $spacing-3)
+            @include grid(4, md, $spacing-3)
+            @include grid(6, desktop, $spacing-3)
+        > ul > li a
+            @include h6
+            @include media-breakpoint-down(desktop)
+                @include h5
+                font-weight: $heading-font-weight
+                text-transform: none
+        li a::after
+            left: 0
+            position: relative
+            transition: left $arrow-duration $arrow-ease-transition
+        li a:hover::after,
+        li a:focus-visible::after
+            left: pxToRem(10)
+
+// Cards: more
+
+p.more[aria-hidden="true"]:not(.author-content .more)
+    display: none
+
+// Cards: project image spacing
+
+.projects:not(.projects--list) .project .media
+    @include media-breakpoint-down(desktop)
+        margin-bottom: $spacing-3
+
+// Cards: project year before categories
+
+.projects .project-meta
+    align-items: baseline
+    column-gap: space(4)
+    display: flex
+    flex-wrap: wrap
+    .project-categories
+        margin-top: 0
+
+.projects--grid .project-content
+    align-items: baseline
+    column-gap: space(4)
+    display: grid
+    grid-template-columns: auto 1fr
+    row-gap: 0
+    .project-description
+        display: contents
+    hgroup,
+    .project-summary
+        grid-column: 1 / -1
+    .project-meta
+        order: 1
+    .project-categories
+        order: 2
+
+// Navigation: previous and next
+
+$navigation-arrow-shift: pxToRem(10) // Custom
+
+.posts-navigation,
+.siblings-navigation
+    ul .previous::before,
+    ul .next::after
+        left: 0
+        position: relative
+        transition: left $arrow-duration $arrow-ease-transition
+    ul .previous::before
+        left: $navigation-arrow-shift
+        margin-right: calc(#{$spacing-2} + #{$navigation-arrow-shift})
+    ul .next::after
+        left: calc(-1 * #{$navigation-arrow-shift})
+        margin-left: calc(#{$spacing-2} + #{$navigation-arrow-shift})
+    ul :is(.previous, .next):has(a:hover, a:focus-visible)
+        &::before,
+        &::after
+            left: 0
+    @include media-breakpoint-up(desktop)
+        ul .previous a
+            padding-left: columns(1)
+        ul .next a
+            padding-right: columns(1)
+        ul .previous span::before,
+        ul .next span::after
+            line-height: inherit
+            margin: 0
+            position: absolute
+            text-align: center
+            transition: transform $arrow-duration $arrow-ease-transition
+            width: 1em
+        ul .previous span::before
+            left: calc(#{columns(1)} / 2 - 0.5em + #{$navigation-arrow-shift})
+        ul .next span::after
+            right: calc(#{columns(1)} / 2 - 0.5em + #{$navigation-arrow-shift})
+        ul .previous:has(a:hover, a:focus-visible) span::before
+            transform: translateX(calc(-1 * #{$navigation-arrow-shift}))
+        ul .next:has(a:hover, a:focus-visible) span::after
+            transform: translateX($navigation-arrow-shift)
+
+// Publications: statistics
+
+.breadcrumb-container:has(~ .document-content > .container:first-child > .publications-statistics:first-child)
+    margin-bottom: 0
+
+.breadcrumb-container ~ .document-content > .container:first-child:has(> .publications-statistics:first-child)
+    margin-top: 0
+
+.publications-statistics
+    border-bottom: var(--border-width) solid var(--color-border)
+    padding-bottom: calc(var(--block-space-y) / 2)
+    padding-top: calc(var(--block-space-y) / 2)
+    + .publications
+        margin-top: 0
+
+// Publications: list
+
+.publications .publication
+    padding-bottom: calc(var(--grid-gutter) / 2)
+    padding-top: calc(var(--grid-gutter) / 2)
+    &::after
+        content: none
+    .publication-title
+        @include icon(arrow-right-line, after, true)
+        &::after
+            left: 0
+            position: relative
+            transition: left $arrow-duration $arrow-ease-transition
+    &:has(.publication-title a:hover, .publication-title a:focus-visible) .publication-title::after
+        left: pxToRem(10)
+    .publication-meta
+        margin-top: space(4)
+    @include media-breakpoint-up(desktop)
+        .publication-authors
+            align-self: last baseline
+            margin-left: auto
+            text-align: right
+
+// Categories
+
+ul[class$="-categories"]:not(.taxonomy-categories ul),
+.taxonomies-single .terms .taxonomy-children
+    display: flex
+    flex-wrap: wrap
+    gap: $spacing-1
+    > li > a:any-link
+        +category-tag
+
+// Meta: table rows
+
+.single-meta.with-labels
+    @include media-breakpoint-down(desktop)
+        +meta-table-rows
+    @include in-page-with-sidebar
+        &.content-meta
+            +meta-table-rows
