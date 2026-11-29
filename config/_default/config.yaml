@@ -1,6 +1,13 @@
 theme: osuny
 _merge: deep
 params:
+  menu:
+    primary:
+      level_2:
+        title:
+          active: true
+  breadcrumb:
+    position: after-hero
   summary:
     position: hero
   search:
@@ -11,3 +18,15 @@ params:
   home:
     head:
       title: site
+  components:
+    lightbox:
+      in_hero:
+        disabled: true
+  blocks:
+    pages:
+      alternate:
+        more: false
+  jobs:
+    index:
+      options:
+        with_more: false
