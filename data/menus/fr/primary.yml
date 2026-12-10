@@ -25,6 +25,15 @@ items:
     descendants_targets: []
     path: "/pages/thematiques/aquirisk"
     file: content/fr/pages/thematiques/aquirisk/_index.html
+  - title: UBIC
+    slug: ubic
+    target: "/thematiques/ubic/"
+    kind: page
+    new_tab: false
+    children: []
+    descendants_targets: []
+    path: "/pages/thematiques/ubic"
+    file: content/fr/pages/thematiques/ubic/_index.html
   - title: GRID
     slug: grid
     target: "/thematiques/grid/"
@@ -37,6 +46,7 @@ items:
   descendants_targets:
   - "/thematiques/aquirisk/"
   - "/thematiques/grid/"
+  - "/thematiques/ubic/"
   path: "/pages/thematiques"
   file: content/fr/pages/thematiques/_index.html
 - title: Communauté
