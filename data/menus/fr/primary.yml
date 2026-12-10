@@ -10,6 +10,35 @@ items:
   descendants_targets: []
   path: "/pages/a-propos"
   file: content/fr/pages/a-propos/_index.html
+- title: Thématiques
+  slug: thematiques
+  target: "/thematiques/"
+  kind: page
+  new_tab: false
+  children:
+  - title: AQUIRISK
+    slug: aquirisk
+    target: "/thematiques/aquirisk/"
+    kind: page
+    new_tab: false
+    children: []
+    descendants_targets: []
+    path: "/pages/thematiques/aquirisk"
+    file: content/fr/pages/thematiques/aquirisk/_index.html
+  - title: GRID
+    slug: grid
+    target: "/thematiques/grid/"
+    kind: page
+    new_tab: false
+    children: []
+    descendants_targets: []
+    path: "/pages/thematiques/grid"
+    file: content/fr/pages/thematiques/grid/_index.html
+  descendants_targets:
+  - "/thematiques/aquirisk/"
+  - "/thematiques/grid/"
+  path: "/pages/thematiques"
+  file: content/fr/pages/thematiques/_index.html
 - title: Communauté
   slug: communaute
   target: "/personnes/"
