@@ -49,6 +49,15 @@ items:
   - "/thematiques/ubic/"
   path: "/pages/thematiques"
   file: content/fr/pages/thematiques/_index.html
+- title: Projets
+  slug: projets
+  target: "/projets/"
+  kind: page
+  new_tab: false
+  children: []
+  descendants_targets: []
+  path: "/projects"
+  file: content/fr/projects/_index.html
 - title: Communauté
   slug: communaute
   target: "/personnes/"
@@ -58,8 +67,8 @@ items:
   descendants_targets: []
   path: "/persons"
   file: content/fr/persons/_index.html
-- title: Organisations
-  slug: organisations
+- title: Partenaires
+  slug: partenaires
   target: "/organisations/"
   kind: page
   new_tab: false
